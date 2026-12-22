@@ -35,7 +35,7 @@ The exact start and end dates will come from the Sabancı University academic ca
 
 ## 2. Data
 
-| | |
+| | Details |
 |---|---|
 | **Source** | The photo library on my iPhone (also on my Mac with iCloud Photos) |
 | **How I collected it** | I ran a read-only SQL query on the Photos database on my Mac. It only takes the **information about each photo**, not the photos themselves. |
@@ -73,7 +73,7 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 |---|---|
 | Cleaning and EDA | daily summary table, missing data (MCAR / MAR / MNAR), median and IQR, boxplots, z-scores, histograms with log scale |
 | H1 | Mann-Whitney U test, permutation test |
-| H2 | Chi-square test (time of day × year), Kruskal-Wallis test, KDE and KL divergence |
+| H2 | Chi-square test (night photo yes/no × school year, counted on **days**), Kruskal-Wallis test, KDE and KL divergence |
 | H3 | Logistic regression, k-NN, decision tree, random forest, compared with a simple baseline model; train/test split, cross-validation, confusion matrix, precision / recall / F1; permutation test (shuffle the special-day labels) |
 | Extra | k-means clustering to find "types of days", with the elbow method and silhouette score |
 | Discussion | other factors that can affect the results (for example travel or a new phone), shown in a causal diagram. My data is not from an experiment, so I do not claim cause and effect. |
@@ -100,9 +100,9 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 | Date | What I will do |
 |---|---|
 | 15 Dec | Collect the data, write the idea and hypotheses (done) |
-| 16 – 18 Dec | Clean the data, remove private information, make the daily table, make my list of special days |
-| 19 Dec | Explore the data (EDA) |
-| 21 – 23 Dec | Hypothesis tests (H1, H2) |
+| 16 – 18 Dec | Clean the data, remove private information, make the daily table, make my list of special days (done) |
+| 19 – 22 Dec | Explore the data (EDA) (done) |
+| 23 – 24 Dec | Hypothesis tests (H1, H2) |
 | 25 Dec | Prediction models (H3) and clustering |
 | 26 – 28 Dec | Final charts and presentation |
 | 30 Dec | Final check, make the repository public |
