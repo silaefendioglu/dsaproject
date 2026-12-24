@@ -103,6 +103,6 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 | 16 – 18 Dec | Clean the data, remove private information, make the daily table, make my list of special days (done) |
 | 19 – 22 Dec | Explore the data (EDA) (done) |
 | 22 Dec | Hypothesis tests (H1, H2) (done) |
-| 25 Dec | Prediction models (H3) and clustering |
+| 24 Dec | Prediction models (H3) and clustering (done) |
 | 26 – 28 Dec | Final charts and presentation |
 | 30 Dec | Final check, make the repository public |
