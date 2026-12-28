@@ -99,7 +99,7 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 **H3 · Special days** – A model can guess if a day was a special day (for example a birthday, a concert, a holiday or a trip) by only looking at my photo habits on that day and the days around it. It can do this better than a very simple model.
 - H₀: The model is not better than a simple baseline model. My photo habits do not carry information about special days.
 - Hₐ: The model is better than the simple baseline model (higher F1 score).
-- I will make the list of special days myself. This list does not come from the photo data.
+- I made the list of special days myself (see *Special days* above). It does not come from the photo data.
 
 ## 4. Methods (from the DSA 210 course)
 
