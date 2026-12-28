@@ -4,6 +4,8 @@
 
 > What do my photo habits say about my daily life?
 
+**Presentation (10 slides):** [report/presentation.pdf](report/presentation.pdf)
+
 ## Key results
 
 | | Question | Answer | Evidence |
@@ -145,12 +147,12 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 
 ## 7. Timeline
 
-| Date | What I will do |
+| Date | Step |
 |---|---|
-| 15 Dec | Collect the data, write the idea and hypotheses (done) |
-| 16 – 18 Dec | Clean the data, remove private information, make the daily table, make my list of special days (done) |
-| 19 – 22 Dec | Explore the data (EDA) (done) |
-| 22 Dec | Hypothesis tests (H1, H2) (done) |
-| 24 Dec | Prediction models (H3) and clustering (done) |
-| 26 – 28 Dec | Final charts and presentation |
-| 30 Dec | Final check, make the repository public |
+| 15 Dec | Collect the data, write the idea and hypotheses |
+| 16 – 18 Dec | Clean the data, remove private information, make the daily table, make my list of special days |
+| 19 – 22 Dec | Explore the data (EDA) |
+| 22 Dec | Hypothesis tests (H1, H2) |
+| 24 Dec | Prediction models (H3) and clustering |
+| 28 Dec | Final README and presentation |
+| 30 Dec | Final check and making the repository public |
