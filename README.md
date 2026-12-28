@@ -4,6 +4,20 @@
 
 > What do my photo habits say about my daily life?
 
+## Key results
+
+| | Question | Answer | Evidence |
+|---|---|---|---|
+| **H1** | Do I take more photos when I travel? | **Yes, on trips abroad:** about **14× more** photos per day (median 41.5 vs 3). **Not** on trips in Türkiye. | Mann-Whitney p ≈ 4 × 10⁻²⁵, permutation test p < 0.001, **12 of 12** trips above a normal day |
+| **H2** | Did I start taking photos later in the day? | **No.** My photo hours did change, but in the **other direction**: days with a night photo went down from 45% (prep year) to 26% (2nd year). | Chi-square p ≈ 0.0006, Cramér's V = 0.16 (small effect) |
+| **H3** | Can my photo habits show special days? | **Partly.** A random forest finds special days much better than simple baselines (F1 0.46 vs 0.26). It finds **78%** of trip days, but only **1 of 11** holidays. | Permutation test p ≈ 0.01 |
+
+**Other findings**
+- Only about **half** of my photo library was taken by me. The rest are screenshots, WhatsApp images and photos from friends.
+- GPS is missing for almost all of my own photos, but not for my friends' photos: the missing values depend on the device.
+- With my **new phone** (Nov 2024) I take *fewer* photos on normal days, but my big days became much bigger.
+- A busy photo day is not always a special day: sometimes it is **one moment photographed many times** (burst mode, many tries for a LinkedIn photo).
+
 ## 1. Motivation
 
 My phone keeps a record of my life. Every photo has a date, a time, a time zone and sometimes a location. I did not download a ready dataset. Instead, I used the information from my own photos as my dataset.
