@@ -18,6 +18,22 @@
 - With my **new phone** (Nov 2024) I take *fewer* photos on normal days, but my big days became much bigger.
 - A busy photo day is not always a special day: sometimes it is **one moment photographed many times** (burst mode, many tries for a LinkedIn photo).
 
+### Key figures
+
+**The biggest peaks in my photo history are trips** (orange: abroad, green: in Türkiye)
+![Photos per week over time](figures/eda_2_timeline.png)
+
+**H1 · Every one of my 12 trips abroad is far above a normal day**
+![Median photos per day for each trip](figures/h1_trips.png)
+
+**H2 · Night photos became less common, not more**
+![Share of photo days with a night photo, by school year](figures/h2_night_by_year.png)
+
+**H3 · The model finds trips abroad easily, but holidays look like normal days**
+![Share of special days found by the model, by type](figures/h3_recall_by_type.png)
+
+All other figures are in the [`figures`](figures) folder and in the notebooks.
+
 ## 1. Motivation
 
 My phone keeps a record of my life. Every photo has a date, a time, a time zone and sometimes a location. I did not download a ready dataset. Instead, I used the information from my own photos as my dataset.
