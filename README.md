@@ -61,7 +61,7 @@ I study the period **September 2023 – December 2026**. I split this period int
 | 2025–26 | end of Sep 2025 – Jun 2026 | 2nd year |
 | 2026–27 | end of Sep 2026 – Dec 2026 | 3rd year (not finished yet) |
 
-The exact start and end dates will come from the Sabancı University academic calendar.
+The exact dates come from the Sabancı University academic calendar (see [`data/school_calendar.csv`](data/school_calendar.csv)).
 
 ## 2. Data
 
@@ -70,13 +70,17 @@ The exact start and end dates will come from the Sabancı University academic ca
 | **Source** | The photo library on my iPhone (also on my Mac with iCloud Photos) |
 | **How I collected it** | I ran a read-only SQL query on the Photos database on my Mac. It only takes the **information about each photo**, not the photos themselves. |
 | **Size** | 75,580 items (65,511 photos and 10,069 videos), from 2017 to 2026 |
-| **Study period** | September 2023 – December 2026 · 44,422 items |
+| **Study period** | September 2023 – December 2026 · 44,424 items, of which **22,677** were taken with my own devices |
 | **Columns** | date and time, time zone, GPS location (rounded), type (photo / video / screenshot / live photo), favorite or not, size, video length, camera model |
 
-**Problems in the data (I will fix them in the EDA step)**
-- About 90% of the items have no GPS location. I will look at the reason in the EDA step. Because of this, I use the **time zone** to find my travel days. This is also better for my privacy.
-- A few items have impossible dates (for example 1979). I will remove them.
-- Some items come from other devices (cameras, iPads) or are saved images. I will find them with the camera model column.
+**Problems in the data and how I handled them** (details in [`01_cleaning.ipynb`](notebooks/01_cleaning.ipynb))
+- **Not everything was taken by me.** Using the camera model, I split the items into: my own devices, screenshots, photos from friends' cameras, and items without a camera model (mostly saved WhatsApp/Instagram media). I only count **my own** items.
+- **GPS is missing** for about 90% of the items. It is not random: my own phones almost never saved a location, but my friends' phones did. So I do not use GPS. I use the **time zone** to find my trips abroad instead. It found 12 trips, and I checked that all 12 are real. This is also better for my privacy.
+- A few items had **impossible dates** (for example 1979). I removed everything before 2017.
+- **Times** are stored in UTC. I converted them to the local time of the place where the photo was taken.
+
+### Special days
+For H3 I made a list of my special days **from memory**: trips abroad and in Türkiye, my birthday, concerts, a wedding, a graduation ceremony, New Year's Eve and religious holidays (118 days in total). Friends' birthdays are "uncertain" (we do not always celebrate on the day), so I left them out of the model.
 
 ### Privacy
 The raw data stays **only on my computer**. It is not uploaded to GitHub (it is in `.gitignore`). This repository only has a **daily summary table**: no GPS locations, no file names, only daily counts and similar numbers. Hidden and deleted photos were not included in the data.
@@ -92,7 +96,7 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 - Hₐ: It depends on the school year, and later school years have more night photos.
 - I compare only the school-year periods. Summer breaks are shown separately, because daily life in summer is very different.
 
-**H3 · Special days** – A model can guess if a day was a special day (for example a birthday, a concert, a holiday or a trip) by only looking at my photos from that day. It can do this better than a very simple model.
+**H3 · Special days** – A model can guess if a day was a special day (for example a birthday, a concert, a holiday or a trip) by only looking at my photo habits on that day and the days around it. It can do this better than a very simple model.
 - H₀: The model is not better than a simple baseline model. My photo habits do not carry information about special days.
 - Hₐ: The model is better than the simple baseline model (higher F1 score).
 - I will make the list of special days myself. This list does not come from the photo data.
@@ -102,30 +106,44 @@ The raw data stays **only on my computer**. It is not uploaded to GitHub (it is 
 | Step | Methods |
 |---|---|
 | Cleaning and EDA | daily summary table, missing data (MCAR / MAR / MNAR), median and IQR, boxplots, z-scores, histograms with log scale |
-| H1 | Mann-Whitney U test, permutation test |
-| H2 | Chi-square test (night photo yes/no × school year, counted on **days**), Kruskal-Wallis test, KDE and KL divergence |
-| H3 | Logistic regression, k-NN, decision tree, random forest, compared with a simple baseline model; train/test split, cross-validation, confusion matrix, precision / recall / F1; permutation test (shuffle the special-day labels) |
-| Extra | k-means clustering to find "types of days", with the elbow method and silhouette score |
-| Discussion | other factors that can affect the results (for example travel or a new phone), shown in a causal diagram. My data is not from an experiment, so I do not claim cause and effect. |
+| H1 | Mann-Whitney U test, permutation test (10,000 shuffles); checks: sign test on whole trips, each phone separately, Welch t-test on log scale |
+| H2 | Chi-square test (night photo yes/no × school year, counted on **days**, because photos come in bursts), Cramér's V, Kruskal-Wallis test, KL divergence |
+| H3 | Logistic regression, k-NN, decision tree, random forest, compared with two baselines (majority class, busy-day rule); **grouped** 5-fold cross-validation (all days of a month stay together); precision / recall / F1, PR-AUC, confusion matrix; permutation test (shuffle the special-day labels) |
+| Extra | k-means clustering to find "types of days", with the elbow method and silhouette score; PCA to show the groups in 2D |
+| Discussion | confounders that can affect the results (for example the new phone or trips). My data is not from an experiment, so I do not claim cause and effect. |
 
-**Note on data leakage:** In H1, I find travel days with the time zone. Trips are also special days in H3, so I do **not** give the time zone to the models in H3. Otherwise the model would already know the answer.
+**Notes on data leakage (H3)**
+- I find trips with the time zone, so the models do **not** see the time zone. Otherwise they would already know the answer.
+- Days of the same trip are very similar. With a random split, day 3 of a trip could be in training and day 4 in testing. So all days of a month stay together in the same fold.
+- I did not change any special-day labels after looking at the photo counts or the model's errors.
 
-## 5. Folder structure (plan)
+## 5. Limitations
+
+- **One person, observational data.** The results describe my habits. They show differences, not causes.
+- **The new phone is a confounder.** I switched phones in November 2024, in the middle of the study. This can explain part of the changes between school years (H2).
+- **Labels from memory.** Some special days are surely missing from my list (for example, a trip to Antalya in September 2023 that I could not date exactly).
+- **Some of my own videos** have no camera model in the database, so they are not counted as "mine".
+- **The 3rd school year** has only a few months of data so far.
+
+## 6. Folder structure
 
 ```
 ├── data/
-│   └── daily_photos.csv        # daily summary table, no private information
+│   ├── daily_photos.csv          # daily summary table, no private information
+│   └── school_calendar.csv       # Sabancı University academic calendar
 ├── notebooks/
-│   ├── 01_cleaning.ipynb
-│   ├── 02_eda.ipynb
-│   ├── 03_hypothesis_tests.ipynb
-│   └── 04_prediction.ipynb
-├── figures/
-├── report/                     # final presentation (PDF)
+│   ├── 01_cleaning.ipynb         # raw export → daily table
+│   ├── 02_eda.ipynb              # exploratory data analysis
+│   ├── 03_hypothesis_tests.ipynb # H1 and H2
+│   └── 04_prediction.ipynb       # H3 and day types (k-means)
+├── figures/                      # all charts
+├── report/                       # final presentation (PDF)
 └── README.md
 ```
 
-## 6. Timeline
+**How to run:** Python 3 with `pandas`, `numpy`, `scipy`, `scikit-learn` and `matplotlib`. Notebooks 02–04 run from `data/daily_photos.csv`. Notebook 01 needs the raw export, which stays private.
+
+## 7. Timeline
 
 | Date | What I will do |
 |---|---|
